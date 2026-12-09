@@ -1,41 +1,46 @@
+<p align="center"><a href="README.md"><img src="https://img.shields.io/badge/English-0969da?style=flat-square" alt="English"></a> <a href="README.zh-TW.md"><img src="https://img.shields.io/badge/繁體中文-d0d7de?style=flat-square" alt="繁體中文"></a></p>
+
 # AI CUP Playbook
 
 *What worked, what failed, and what we'll do differently.*
 
-從 2026 年開始，我們記錄每一場參加的 AI CUP 競賽。
+2026 was my first AI CUP, and it felt very different from training models on my own. It was a lot of fun, though. There still isn't much public writing about these competitions, so this repo records what we got right and wrong in each one. I'm also collecting public repos from past award-winning teams so they're easier to find.
 
-這裡不只收錄最終解法，也記錄沒有帶來進步的實驗、錯誤的判斷、浪費的算力，以及後來的修正。我們想回答三個問題：
+## Results
 
-- 哪些事情做對了？證據是什麼？
-- 哪些事情做錯了？原因是什麼？
-- 如果重新參加這場比賽，我們會怎麼做？
-
-## 歷年成績
-
-| 年份 | 競賽 | Private 名次 | 復盤 |
+| Year | Competition | Private rank | Write-up |
 |---|---|---|---|
-| 2026 | 圍棋棋力與風格預測：T1 棋手辨識 | 33 / 136（前 24.3%） | [2026 圍棋](writeups/2026-go/README.md) |
-| 2026 | 圍棋棋力與風格預測：T2 段位預測 | 82 / 175（前 46.9%） | 同上 |
-| 2026 | 太陽能板缺陷檢測與根因分析（少樣本學習、資料生成、多模態 VLM） | **31 / 368（前 8%）** | 整理中 |
+| 2026 | Go player identification (T1) | 33 / 136 (top 24.3%) | [2026 Go](writeups/2026-go/README.md) |
+| 2026 | Go rank prediction (T2) | 82 / 175 (top 46.9%) | same |
+| 2026 | Solar panel defect detection and root cause analysis (few-shot, data generation, VLMs) | **31 / 368 (top 8%)** | in progress |
 
-圍棋是我們第一次正式參賽：T1 在前段，T2 停在中段。我們把那場的錯誤整理成復盤，帶著調整後的做法參加太陽能板競賽，名次進到前 8%。
+Go was our first AI CUP: T1 landed near the front, T2 in the middle. We wrote a postmortem of what went wrong, took the adjusted approach into the solar panel competition, and reached the top 8%.
 
-## 內容
+## Past winners' repos
 
-- **[Writeups](writeups/)**：每場競賽的實驗、結果與賽後復盤。我們實際經歷了什麼？
-- **[Playbook](playbook/)**：從實際競賽中提煉、持續修正的參賽經驗。這些經驗對下一場有什麼幫助？
-- **[Skills](skills/)**：把經驗轉成 AI coding agent（例如 Claude Code）可執行的工作流程。把資料夾複製到 `.claude/skills/` 就能用。
+Solutions published by other teams. Results are as each repo states them; we haven't verified them. Found by GitHub search so far, more to come.
 
-## 原則
+| Year | Competition | Result (as stated in the repo) | Repo |
+|---|---|---|---|
+| 2026 | Go player identification / rank prediction | 4th / 6th | [AuricTW/aicup2026-go](https://github.com/AuricTW/aicup2026-go) |
+| 2025 | Aortic valve detection in cardiac CT | 3rd place, student ranking award | [lucas6028/AI_CUP_2025_Aortic_Valve_Detection](https://github.com/lucas6028/AI_CUP_2025_Aortic_Valve_Detection) |
+| 2025 | Aortic valve detection in cardiac CT | Honorable mention | [archie0732/AICUP-2025-Aortic-Valve-Detection](https://github.com/archie0732/AICUP-2025-Aortic-Valve-Detection) |
+| 2024 | E.SUN RAG with LLMs | Top 8% award | [JustinHsu1019/AICUP2024-RAG-LLM](https://github.com/JustinHsu1019/AICUP2024-RAG-LLM) |
+| 2020 | Chord recognition | 9th | [aisu-programming/Chord-Recognition](https://github.com/aisu-programming/Chord-Recognition) |
+| 2019 | Tagging of thesis | 1st | [joshchang1112/AICup2019_Tagging-of-Thesis](https://github.com/joshchang1112/AICup2019_Tagging-of-Thesis) |
 
-- 記錄成功，也記錄失敗。
-- 用實驗結果與原始紀錄支持結論。
-- 區分已驗證的事實與尚未驗證的假設。
-- 不因一次實驗失敗，就否定整個研究方向。
-- 不為了讓文章看起來完整，加入沒有實際價值的內容。
+## The one thing I learned most
 
-2026 年是我們正式參加 AI CUP 的第一年，還有許多不足，這些紀錄也不是標準答案。每場比賽結束後，我們會新增復盤，並修正 Playbook 裡被推翻的經驗。
+Experiment management. Without hard rules, experiments turn into a mess by the end. Set strict rules early, before results pile up. Otherwise, if you do win, cleaning it all up afterwards is the most painful part.
 
-如果這些紀錄能讓下一次的我們，或其他參賽者，少走一些彎路，就是這個 repo 的意義。
+## Contents
 
-[English](README.en.md)
+- **[Writeups](writeups/)**: experiments, results and the postmortem for each competition
+- **[Playbook](playbook/)**: lessons from the postmortems, grouped by competition stage, revised when later evidence overturns them
+- **[Skills](skills/)**: the same lessons as workflows for coding agents such as Claude Code; copy a folder into `.claude/skills/`
+
+The write-ups and playbook are in Traditional Chinese.
+
+## Team up
+
+I'll probably enter more AI CUP competitions, and Kaggle ones that look interesting. If you'd like to team up (and don't mind), open an issue.

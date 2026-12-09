@@ -1,17 +1,41 @@
-# Machine Learning Playbooks
+# AI CUP Playbook
 
-We keep a record of what we got right and wrong in ML competitions, with the evidence for each, so the next team, or our next attempt, doesn't repeat the same mistakes.
+*What worked, what failed, and what we'll do differently.*
 
-There is one write-up per competition in `writeups/`. Each item states a lesson in one sentence, says whether we got it right or wrong, gives the numbers from our logs, and says what to do next time. The first one is [AICUP 2026 Go](writeups/aicup-2026-go/).
+從 2026 年開始，我們記錄每一場參加的 AI CUP 競賽。
 
-The `skills/` folder holds the instructions we give coding agents such as Claude Code during a competition. To use one, copy its folder into `.claude/skills/` and ask things like "plan the next experiment" or "is this gain real?". `ml` is the main skill. The others cover single experiments, the research loop, and turning rules into code checks.
+這裡不只收錄最終解法，也記錄沒有帶來進步的實驗、錯誤的判斷、浪費的算力，以及後來的修正。我們想回答三個問題：
 
-These lessons come from a small number of competitions, so read them as our current view, not settled truth. If you have evidence against any of them, open an issue. We add a write-up after each competition.
+- 哪些事情做對了？證據是什麼？
+- 哪些事情做錯了？原因是什麼？
+- 如果重新參加這場比賽，我們會怎麼做？
 
-We learned a lot from these:
-- [Deep Learning Tuning Playbook](https://github.com/google-research/tuning_playbook): how to decide whether a change is real
-- [The Kaggle Book](https://github.com/PacktPublishing/The-Kaggle-Book): validation design, ensembling, and notebooks for each chapter
-- [Kaggle Solutions](https://kaggle.farid.one/) and [Kaggle Past Solutions](https://github.com/EliotAndres/kaggle-past-solutions): winners' write-ups, searchable by competition
-- [kaggle-skill](https://github.com/shepsci/kaggle-skill): an agent skill for working with Kaggle itself
+## 歷年成績
 
-中文版：[README.zh-TW.md](README.zh-TW.md)
+| 年份 | 競賽 | Private 名次 | 復盤 |
+|---|---|---|---|
+| 2026 | 圍棋棋力與風格預測：T1 棋手辨識 | 33 / 136（前 24.3%） | [2026 圍棋](writeups/2026-go/README.md) |
+| 2026 | 圍棋棋力與風格預測：T2 段位預測 | 82 / 175（前 46.9%） | 同上 |
+| 2026 | 太陽能板缺陷檢測與根因分析（少樣本學習、資料生成、多模態 VLM） | **31 / 368（前 8%）** | 整理中 |
+
+圍棋是我們第一次正式參賽：T1 在前段，T2 停在中段。我們把那場的錯誤整理成復盤，帶著調整後的做法參加太陽能板競賽，名次進到前 8%。
+
+## 內容
+
+- **[Writeups](writeups/)**：每場競賽的實驗、結果與賽後復盤。我們實際經歷了什麼？
+- **[Playbook](playbook/)**：從實際競賽中提煉、持續修正的參賽經驗。這些經驗對下一場有什麼幫助？
+- **[Skills](skills/)**：把經驗轉成 AI coding agent（例如 Claude Code）可執行的工作流程。把資料夾複製到 `.claude/skills/` 就能用。
+
+## 原則
+
+- 記錄成功，也記錄失敗。
+- 用實驗結果與原始紀錄支持結論。
+- 區分已驗證的事實與尚未驗證的假設。
+- 不因一次實驗失敗，就否定整個研究方向。
+- 不為了讓文章看起來完整，加入沒有實際價值的內容。
+
+2026 年是我們正式參加 AI CUP 的第一年，還有許多不足，這些紀錄也不是標準答案。每場比賽結束後，我們會新增復盤，並修正 Playbook 裡被推翻的經驗。
+
+如果這些紀錄能讓下一次的我們，或其他參賽者，少走一些彎路，就是這個 repo 的意義。
+
+[English](README.en.md)

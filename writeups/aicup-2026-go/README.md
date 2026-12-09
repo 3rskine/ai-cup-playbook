@@ -1,66 +1,92 @@
 # AICUP 2026 Go: Player Identification and Rank Prediction
 
-- **Type:** sequence data (Go game records); few-shot identification (T1) and ordinal classification (T2)
-- **Evaluation:** T1 top-5 with exponential decay; T2 exact rank = 1, adjacent rank = e⁻¹, else 0
-- **Data:** official game records, plus external games from Fox, OGS and NNGS
+- **Type:** sequence data (game records); few-shot identification and ordinal classification
 - **Code:** [AICUP-2026-Go](https://github.com/3rskine/AICUP-2026-Go)
 
-Each item opens with a one-line summary, says whether we got it right or wrong, gives the evidence from our logs, then what to do next time. IDs such as T1-07 refer to our experiment log.
+Each pattern below has the same shape: **when** the situation arises, the **signal** that shows it, what to **do**, and **what happened to us**.
 
-## Validation
+## Experiment process
 
-**1. Gains on a tuning set can be selection bias. Judge on a set you did not tune on.** *(wrong first, then fixed)*
-- Two T1 directions picked as the best of 72 and of 4,800 settings improved on tuning, then scored 0.001 and 0.009 below baseline on a separate confirm set (T1-07, T1-08).
-- Next time: split tuning and confirm from day one and score confirm once per candidate. The [Deep Learning Tuning Playbook](https://github.com/google-research/tuning_playbook#determining-whether-to-adopt-a-training-pipeline-change-or-hyperparameter-configuration) calls this *study variance*: variation caused by the selection procedure itself.
+### 1. Choosing and judging on the same data
+- **When:** you pick the best of many settings on one set and report it on the same set.
+- **Signal:** the gain grows with the number of settings you tried.
+- **Do:** split a tuning set from a confirm set. Tune freely; score confirm once per candidate. Only confirm decides. The [Tuning Playbook](https://github.com/google-research/tuning_playbook#determining-whether-to-adopt-a-training-pipeline-change-or-hyperparameter-configuration) calls this study variance.
+- **What happened:** we got this wrong first. Two directions that looked better on tuning were worse on confirm.
 
-**2. Measure the noise of your own pipeline before trusting a gain.** *(right)*
-- The same 81-model ensemble, run twice with one command, scored 0.6552 and 0.6675. Fixing the model order cut the spread across orders to 0.0016. We then set +0.003 as the minimum gain and judged with the paired difference on the same questions.
-- Next time: do this before the first experiment. The tuning playbook recommends rerunning the best trial N times to measure *trial variance* before adopting a change.
+### 2. Gains smaller than the pipeline's own noise
+- **When:** before trusting any gain.
+- **Signal:** the same command gives different results on rerun.
+- **Do:** rerun the baseline several times, remove avoidable randomness (fixed order, fixed seeds), and set the minimum gain above the remaining spread. Compare candidates with the paired difference on the same questions, not two independent scores.
+- **What happened:** we got this right. Our ensemble changed between identical runs until we fixed the model order.
 
-**3. A threshold is only useful if you apply the one you wrote down.** *(wrong)*
-- One T1 candidate scored 0.5578 on confirm. The pre-registered bar was baseline + 0.01 = 0.5624, so it failed. Our scoring record compared it against +0.005 instead; we caught it and corrected the verdict to NEGATIVE.
-- Next time: put the threshold in code that outputs PASS or FAIL. Do not compare by eye.
+### 3. A threshold applied by eye
+- **When:** a pre-registered threshold is checked by a person.
+- **Signal:** a verdict says "close to passing".
+- **Do:** write the threshold in code that returns PASS or FAIL.
+- **What happened:** we got this wrong. One verdict was checked against the wrong threshold and had to be corrected afterwards.
 
-**4. Local scores pointed the right way but did not predict the leaderboard.** *(wrong)*
-- T2 lost 0.057 going from local CV to a held-out fold. For T1, our local simulation of the new question type gave 0.55; the public score implies about 0.72 on that type (an estimate). One validation fold also contained handicap ≥ 2 games, which the official test set does not have.
-- Next time: compare the official test structure with local validation in week one. [The Kaggle Book](https://github.com/PacktPublishing/The-Kaggle-Book) (ch. 6, *Designing Good Validation*) uses adversarial validation for this: train a classifier to tell train rows from test rows, and if it succeeds, your validation does not match the test.
+### 4. Comparing two options unfairly
+- **When:** a new idea is compared with the current best.
+- **Signal:** the two runs differ in more than one setting, or only one side was tuned.
+- **Do:** start from the current best result, change one factor, and write the falsifying number before the run. If other settings interact with that factor, tune them for both sides. The [Tuning Playbook](https://github.com/google-research/tuning_playbook#identifying-scientific-nuisance-and-fixed-hyperparameters) calls these scientific, nuisance and fixed hyperparameters.
+- **What happened:** we got this right. Every experiment named its parent, its one changed factor and its threshold.
+
+### 5. Results that are not written down
+- **When:** many experiments run in parallel, by people and agents.
+- **Do:** keep one experiment log with a row for every run, including failures: the parent, the change, the verdict, and where the logs are. The [Tuning Playbook](https://github.com/google-research/tuning_playbook#setting-up-experiment-tracking) puts it plainly: "Untracked experiments might as well not exist."
+- **What happened:** we got this right. Negative rows stopped us from repeating directions that had already failed.
+
+### 6. Local validation that does not match the test
+- **When:** the test set is built differently from your validation (question format, candidate pool, subgroups).
+- **Signal:** local and leaderboard move in the same direction but by different amounts.
+- **Do:** in week one, compare the test structure with your validation, and run adversarial validation ([The Kaggle Book](https://github.com/PacktPublishing/The-Kaggle-Book), ch. 6). Remove conditions from validation that the test does not contain. Before each submission, write down the score your validation predicts; a large gap points to leakage, a validation/test mismatch, or a bug ([kaggle-skill, competition operations](https://github.com/shepsci/kaggle-skill/blob/main/skills/kaggle/modules/competitions/references/competition-operations.md)).
+- **What happened:** we got this wrong. Our simulation of the new question type was harder than the real one, and one fold contained game conditions the test did not have.
 
 ## Modeling
 
-**5. For rank prediction, features beat models.** *(right, found late)*
-- KataGo HumanSL features gave +0.023, our largest single gain (T2-02). Removing them dropped the ensemble from 0.6716 to 0.5812. ResNet with D4 symmetry gave +0.0001 (T2-10). Adding more HumanSL training data saturated: +0.011, +0.006, +0.0025, +0.0003 (T2-03).
-- Next time: try a strong domain model's outputs as features before spending GPU time on architectures.
+### 7. Spending effort on architecture before features
+- **When:** a strong domain model exists, such as a game engine or a pretrained network.
+- **Signal:** architecture changes give gains within noise.
+- **Do:** read the top write-ups of past competitions with the same task shape ([Kaggle Solutions](https://kaggle.farid.one/) indexes them by competition). Use the domain model's outputs as features first. Add training data in steps and stop when the gain flattens.
+- **What happened:** we found this late. Engine features were our largest gain; architecture changes did almost nothing.
 
-**6. For few-shot identification, simple distances stacked well with metric learning.** *(right)*
-- T1 new-type confirm scores: CSLS decoding 0.257 → + compression distance (NCD) 0.3052 → + PLDA 0.3291 → ArcFace fused with statistical features 0.4339 → 64 players × 8 games per batch 0.4804 → 50 epochs + fixed NCD 0.5524.
-- Next time: start with the cheap distances. They stayed useful inside the final fusion.
+### 8. Few-shot identification
+- **When:** each query gives only a handful of samples per identity.
+- **Do:** start with cheap distances (compression distance, statistical fingerprints, score normalization such as CSLS or PLDA), then add metric learning (ArcFace) and fuse the two. Tune how many identities and samples go in each batch.
+- **What happened:** we got this right. The cheap distances stayed useful in the final fusion.
 
-**7. Caruana selection over many diverse models was enough; stacking added nothing.** *(right)*
-- Caruana over 81 models gave +0.045 (T2-04). LGBM and Ridge stacking were within noise of it (T2-11). Temperature calibration made probabilities better calibrated but lowered the score (T2-13). Pseudo-labels cost 0.002 to 0.004 (T2-15).
+### 9. Ensembling many diverse models
+- **When:** you have many models of different types.
+- **Do:** use greedy forward selection (Caruana) first. Add stacking or calibration only if it beats noise.
+- **What happened:** we got this right. Stacking, calibration and pseudo-labels did not help.
 
 ## Data integrity
 
-**8. If a result looks perfect, run a control that removes only the suspect signal.** *(right)*
-- Same-player matching was correct on 287 of 287 questions (T2-33). With question order blinded, it matched none (T2-34). The gain came entirely from question ID order, so we dropped it.
+### 10. A result that looks perfect
+- **When:** one change gives a gain far larger than anything before it.
+- **Do:** design a control that removes only the suspect signal, such as shuffling IDs or blinding order, and rerun.
+- **What happened:** we got this right. A near-perfect matcher dropped to nothing once question order was blinded. It had learned the ID order.
 
-**9. Too little data makes a result invalid, not negative.** *(right)*
-- A HumanSL fine-tune on 3.19% of the data for one epoch could not test the idea. We marked it INVALID and reran it in full (T2-20, T2-20b), instead of recording the direction as a failure.
+### 11. An experiment too small to test its idea
+- **When:** a run uses a small fraction of the data or very few epochs.
+- **Do:** mark it INVALID, not NEGATIVE, and rerun it at full size before dropping the direction.
+- **What happened:** we got this right. A fine-tune on a tiny slice was rerun in full instead of being recorded as a failure.
 
 ## Operations
 
-**10. Most lost time was in scheduling and failure handling, not model speed.** *(wrong)*
-- A 72-hour audit, from logs only, found:
-  - 30.3 h where local GPU state could not be seen, and about 10 h of idle GPU;
-  - a known input defect left unfixed for 54.9 h, during which three runs finished on the wrong input;
-  - 12 restarts with zero progress, 7 of them because the restart command repeated the same argument;
-  - 46 finished jobs marked failed over one missing report line.
-- Next time: check inputs before launch, keep one stored restart command per job, use a scheduler heartbeat, resume per shard, and record the exception for every failure.
+### 12. Time lost outside the model
+- **When:** experiments fall behind and nobody knows why.
+- **Do:** audit wall-clock time from logs. Then fix in this order: check inputs before launch, keep one stored restart command per job, add a scheduler heartbeat, resume per shard, and record the exception for every failure.
+- **What happened:** we got this wrong. Most lost time was invisible GPU state, idle GPUs, restarts that never resumed, and finished jobs marked failed over a missing report line.
 
-**11. Coding agents repeat process mistakes unless a check in code stops them. Too many checks also slow you down.** *(both)*
-- We enforced 79 rules in CI and job-launch gates, for example rejecting tickets with no numeric threshold and refusing backprop jobs on CPU. Late in the competition, launches passed through so many gates that they slowed us down.
-- Next time: add a check only for a mistake that has actually happened.
+### 13. Process rules for coding agents
+- **When:** an agent repeats the same process mistake.
+- **Do:** turn the rule into a check in code (CI, a dispatch entry, a launch gate) with a test that fails. Add a check only for a mistake that has actually happened.
+- **What happened:** both. We relied on dozens of such checks, and late in the competition there were so many gates that every launch slowed down.
 
 ## Final submission
 
-**12. Refit on all data only after every choice is frozen.** *(right)*
-- We froze methods and epochs on the selection folds, then refit on all folds with no further selection. The tuning playbook notes that folding validation into training is only appropriate for a one-time workload, such as a competition.
+### 14. Refitting on all data
+- **When:** the last days before submission.
+- **Do:** freeze every choice (method, epochs) on the selection data first, then refit on all data with no further selection. The Tuning Playbook notes this only suits one-time workloads such as competitions.
+- **What happened:** we got this right.

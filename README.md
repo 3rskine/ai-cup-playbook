@@ -11,7 +11,7 @@ These lessons come from a small number of competitions, so read them as our curr
 We learned a lot from these:
 - [Deep Learning Tuning Playbook](https://github.com/google-research/tuning_playbook): how to decide whether a change is real
 - [The Kaggle Book](https://github.com/PacktPublishing/The-Kaggle-Book): validation design, ensembling, and notebooks for each chapter
-- [Kaggle Solutions](https://github.com/faridrashidi/kaggle-solutions) and [Kaggle Past Solutions](https://github.com/EliotAndres/kaggle-past-solutions): winners' write-ups, searchable by competition
+- [Kaggle Solutions](https://kaggle.farid.one/) and [Kaggle Past Solutions](https://github.com/EliotAndres/kaggle-past-solutions): winners' write-ups, searchable by competition
 - [kaggle-skill](https://github.com/shepsci/kaggle-skill): an agent skill for working with Kaggle itself
 
 中文版：[README.zh-TW.md](README.zh-TW.md)

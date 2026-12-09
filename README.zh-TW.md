@@ -11,5 +11,5 @@
 我們從這些資源學到很多：
 - [Deep Learning Tuning Playbook](https://github.com/google-research/tuning_playbook)：怎麼判斷一個改動是不是真的有效
 - [The Kaggle Book](https://github.com/PacktPublishing/The-Kaggle-Book)：驗證設計、集成，每章都附 notebook
-- [Kaggle Solutions](https://github.com/faridrashidi/kaggle-solutions) 與 [Kaggle Past Solutions](https://github.com/EliotAndres/kaggle-past-solutions)：歷屆冠軍解法，可依比賽搜尋
+- [Kaggle Solutions](https://kaggle.farid.one/) 與 [Kaggle Past Solutions](https://github.com/EliotAndres/kaggle-past-solutions)：歷屆冠軍解法，可依比賽搜尋
 - [kaggle-skill](https://github.com/shepsci/kaggle-skill)：直接操作 Kaggle 的 agent skill

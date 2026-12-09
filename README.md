@@ -1,26 +1,9 @@
 # Machine Learning Playbooks
 
-[中文](README.zh-TW.md)
+What we learned from ML competitions, and the agent skills we use to run them.
 
-Write-ups of ML competitions we entered, and the agent skills we used to run them.
+`writeups/` has one short write-up per competition: the conclusions we drew and the evidence behind them. `skills/` has the skills we give coding agents such as Claude Code. To use one, copy its folder into `.claude/skills/`.
 
-| Folder | For | Contents |
-|---|---|---|
-| [`writeups/`](writeups/) | People | One write-up per competition: final solution, results, decision log with evidence, what did not work, open hypotheses |
-| [`skills/`](skills/) | Coding agents | Procedures for running experiments, finding next directions, and enforcing rules in code |
+Everything here comes from a small number of competitions, so treat the conclusions as hypotheses. We update this repo after each competition.
 
-## Write-ups
-
-| Competition | Year | Private rank |
-|---|---|---|
-| [AICUP 2026 Go](writeups/aicup-2026-go/) | 2026 | T1 33/136, T2 82/175 |
-
-## Skills
-
-[`ml-experiment`](skills/ml-experiment/SKILL.md) · [`ml-research-loop`](skills/ml-research-loop/SKILL.md) · [`hardcode-rules`](skills/hardcode-rules/SKILL.md)
-
-Copy a skill folder into `.claude/skills/` in your project or `~/.claude/skills/`.
-
-## Status
-
-The rules come from one competition. They are hypotheses until another competition confirms them. A new write-up is added after each competition, and the skills are updated with what it confirms or refutes.
+中文版：README.zh-TW.md

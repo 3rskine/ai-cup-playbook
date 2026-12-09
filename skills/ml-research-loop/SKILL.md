@@ -1,40 +1,45 @@
 ---
 name: ml-research-loop
-description: Find the next ML competition direction from the current model's errors, then search papers and other fields for methods that target them. Use after an experiment result comes in, when an error block stops improving, or when asked "what should we try next".
+description: Find the next ML competition direction from the current model's errors, then search papers, past competition solutions and other fields for methods that target those errors. Use after an experiment result, when an error block stops improving, or when asked what to try next.
 ---
 
-# ml-research-loop：誤差驅動的研究迴圈
+# ml-research-loop
 
-## 什麼時候開一輪
+Origin: AICUP 2026 Go. Tested in one competition only.
 
-只在以下情況開，不靠排程：
+## When to start a round
 
-1. 任一實驗出結果（PASS、NEGATIVE 或作廢）。
-2. 某個誤差區塊連續兩輪沒有改善。
+Only on an event, never on a timer:
+1. an experiment returned PASS, NEGATIVE or INVALID, or
+2. an error block has not improved for two rounds.
 
-## 一、起點
+## Step 1: Locate the gap
 
-1. 寫出目標的目標：排行榜目標、目前最佳、差距。
-2. 從保存的逐題預測重算誤差表，依題目形式與類別分層。記下檔案路徑，不抄上一輪的摘要數字。
-3. 找出最大的誤差區塊。
+1. Write the goal beyond the goal: leaderboard target, current best, gap.
+2. Recompute the error table from saved per-question predictions. Stratify by the question's form (amount of input per question, number of candidates) and by class. For classification-by-level tasks, include per-level score, zero-score rate and the confusion matrix. Record the file path. Do not copy numbers from earlier summaries.
+3. Pick the largest error block.
 
-## 二、搜尋
+## Step 2: Search
 
-1. **文獻追蹤**：從目前最相關的論文出發，往回看它引用的方法，往前看近一年引用它的工作。已讀過的不重讀。
-2. **比賽解法**：同類型競賽的前幾名解法，每輪至少一個角度。
-3. **跨領域**：每輪至少一個非本領域的角度，寫明它對應哪個誤差。例如少樣本身分辨識看語者辨識與作者歸屬，能力分級看 IRT、Elo。
-4. 搜尋結果在打開原文、核對數字之前，一律標「未核對」。
+Cover all three sources each round. They do not overlap.
 
-## 三、產出
+| Source | What to do |
+|---|---|
+| Literature | From the most relevant paper, trace backward (what it cites) and forward (who cites it, last 12 months). Skip papers already read. |
+| Past competitions | Top solutions of competitions with the same task shape. |
+| Other fields | At least one angle outside the domain, tied to a named error. Example: few-shot identity → speaker verification enrollment and score normalization, authorship attribution. Skill levels → IRT, Elo, TrueSkill. |
 
-每一輪交出三項：
+Mark every search result "unverified" until you open the primary source and check the number. Unverified results may not appear in a ticket's evidence field. Use the field's actual methods and tools, not its vocabulary.
 
-1. **文獻對照表更新**：每一列有網址、核對過的數字、判定。標為「候選」的列只能變成三種結果之一：開工單、不適用（寫理由）、待資源（寫缺什麼）。
-2. **工單草稿**：最多 3 張，每張都要過 `ml-experiment` 的 A 節。
-3. **本輪摘要**：目標的目標、誤差表路徑、新方向與誤差的對應。
+## Step 3: Output
 
-## 禁止
+Deliver exactly three things:
+1. **Literature table update.** Each row: URL, verified number, verdict. Every "candidate" row ends as one of: ticket opened, not applicable (reason), waiting for resources (what is missing).
+2. **At most three ticket drafts**, each passing Phase 1 of `ml-experiment`.
+3. **Round summary**: goal beyond the goal, error table path, mapping from each new direction to an error block.
 
-- 只換 seed、只重跑、在雜訊範圍內調參，不算新方向。
-- 用期末考層或封存層選方向。
-- 跳過誤差診斷，直接因為想法「看起來有效」就開工。
+## Not a new direction
+
+- changing only the seed, rerunning, or tuning within noise
+- anything chosen by looking at held-out or sealed data
+- an idea that "looks good" with no error diagnosis behind it

@@ -1,18 +1,26 @@
 # Machine Learning Playbooks
 
-ML 競賽的做法整理：怎麼設計驗證、怎麼決定哪些實驗值得跑、怎麼用證據決定採用或放棄，以及怎麼讓 coding agent 照這套規則做事。
+[中文](README.zh-TW.md)
 
-| 資料夾 | 內容 |
-|---|---|
-| [`playbooks/`](playbooks/) | 五份手冊：[驗證](playbooks/01-validation.md)、[實驗](playbooks/02-experiments.md)、[agent 協作](playbooks/03-agents.md)、[算力](playbooks/04-compute.md)、[最終交付](playbooks/05-final-submission.md) |
-| [`cot/`](cot/) | 真實比賽的決策紀錄，每條照「問題 → 證據 → 決定」寫，數字來自原始實驗紀錄 |
-| [`skills/`](skills/) | 給 Claude Code 等 agent 用的 skill：[ml-experiment](skills/ml-experiment/SKILL.md)、[ml-research-loop](skills/ml-research-loop/SKILL.md)、[hardcode-rules](skills/hardcode-rules/SKILL.md) |
-| [`templates/`](templates/) | [工單](templates/ticket.md)與[報告](templates/report.md)範本 |
+Write-ups of ML competitions we entered, and the agent skills we used to run them.
 
-## 使用 skill
+| Folder | For | Contents |
+|---|---|---|
+| [`writeups/`](writeups/) | People | One write-up per competition: final solution, results, decision log with evidence, what did not work, open hypotheses |
+| [`skills/`](skills/) | Coding agents | Procedures for running experiments, finding next directions, and enforcing rules in code |
 
-把 `skills/` 底下的資料夾複製到專案的 `.claude/skills/`，或使用者層的 `~/.claude/skills/`。
+## Write-ups
 
-## 更新
+| Competition | Year | Private rank |
+|---|---|---|
+| [AICUP 2026 Go](writeups/aicup-2026-go/) | 2026 | T1 33/136, T2 82/175 |
 
-每場比賽結束後更新：補上該場的決策紀錄，並把新學到的規則寫回手冊與 skill。
+## Skills
+
+[`ml-experiment`](skills/ml-experiment/SKILL.md) · [`ml-research-loop`](skills/ml-research-loop/SKILL.md) · [`hardcode-rules`](skills/hardcode-rules/SKILL.md)
+
+Copy a skill folder into `.claude/skills/` in your project or `~/.claude/skills/`.
+
+## Status
+
+The rules come from one competition. They are hypotheses until another competition confirms them. A new write-up is added after each competition, and the skills are updated with what it confirms or refutes.

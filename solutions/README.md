@@ -1,8 +1,6 @@
 # 歷屆 AI CUP 公開解法 / Public Solutions
 
-這裡整理歷屆隊伍願意公開的程式碼與解法，讓參賽者可以直接向原作者學習。請到原始 repo 閱讀完整方法、給作者 Star 或提出問題；本索引不複製他人的解法。
-
-以下名次與獎項沿用原首頁蒐集的各 repo 自述，尚未逐一對照官方得獎名單。排行榜排名、前標與正式獎項不一定相同。
+成績依各 repo 自述，未逐一核對官方得獎名單。
 
 | 年份 | 競賽 | 成績 | Repo |
 |---|---|---|---|
@@ -13,10 +11,4 @@
 | 2020 | 和弦辨識 | 第 9 名 | [aisu-programming/Chord-Recognition](https://github.com/aisu-programming/Chord-Recognition) |
 | 2019 | 論文標註 | 第 1 名 | [joshchang1112/AICup2019_Tagging-of-Thesis](https://github.com/joshchang1112/AICup2019_Tagging-of-Thesis) |
 
-## 怎麼使用
-
-找與今年題目在資料型態、評分方式或任務結構上相似的解法。先理解驗證切分、基礎模型、資料處理及主要增益，再依今年競賽規則確認外部資料、權重、程式與授權是否可用。不要直接假設前一屆的得分能在新題目重現。
-
-目前僅為索引，尚未逐個閱讀程式驗證技術細節。讀過並核對後才補核心方法與可遷移的經驗。歡迎透過 [issue](https://github.com/3rskine/ai-cup-playbook/issues) 補充公開解法，附年份、題目、原始連結及排名或獎項來源。
-
-[返回首頁](../README.zh-TW.md)
+歡迎透過 [issue](https://github.com/3rskine/ai-cup-playbook/issues) 補充年份、題目、原始 repo 與成績來源。

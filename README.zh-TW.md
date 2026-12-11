@@ -36,7 +36,12 @@
 
 | 年份 | 競賽 | 成績 | Repo | 我們的整理 |
 |---|---|---|---|---|
+| 2026 | 圍棋棋手辨識 T1 | 第 1 名 | [bkttt0429/AI_CUP_2026-2](https://github.com/bkttt0429/AI_CUP_2026-2) | [比較](solutions/aicup2026-go-t1-comparison.md) |
+| 2026 | 圍棋棋手辨識 T1 | 第 2 名 | [fivefive55/aicup2026-go1](https://github.com/fivefive55/aicup2026-go1) | [比較](solutions/aicup2026-go-t1-comparison.md) |
 | 2026 | 圍棋棋力與風格預測 T1／T2 | 第 4 名／第 6 名 | [AuricTW/aicup2026-go](https://github.com/AuricTW/aicup2026-go) | [整理](solutions/README.md#aicup2026-go) |
+| 2026 | 圍棋棋手辨識 T1 | 第 6 名 | [ShawnChiu/ai-cup-gowho](https://github.com/ShawnChiu/ai-cup-gowho) | [比較](solutions/aicup2026-go-t1-comparison.md) |
+| 2026 | 圍棋棋手辨識 T1 | 第 21 名 | [goog-msft-fb-nflx-nvda-aapl/aicup2026-go-task1](https://github.com/goog-msft-fb-nflx-nvda-aapl/aicup2026-go-task1) | [比較](solutions/aicup2026-go-t1-comparison.md) |
+| 2026 | 圍棋棋手辨識 T1 | 第 33 名（本隊） | [3rskine/AICUP-2026-Go](https://github.com/3rskine/AICUP-2026-Go) | [比較](solutions/aicup2026-go-t1-comparison.md) |
 | 2025 | 主動脈瓣物件偵測 | 學生組第三名 | [lucas6028/AI_CUP_2025_Aortic_Valve_Detection](https://github.com/lucas6028/AI_CUP_2025_Aortic_Valve_Detection) | [整理](solutions/README.md#ai_cup_2025_aortic_valve_detection) |
 | 2025 | 主動脈瓣物件偵測 | 報告審查後 9 / 536 | [archie0732/AICUP-2025-Aortic-Valve-Detection](https://github.com/archie0732/AICUP-2025-Aortic-Valve-Detection) | [整理](solutions/README.md#aicup-2025-aortic-valve-detection) |
 | 2024 | 玉山 RAG 與 LLM 應用 | 前標（前 8%） | [JustinHsu1019/AICUP2024-RAG-LLM](https://github.com/JustinHsu1019/AICUP2024-RAG-LLM) | [整理](solutions/README.md#aicup2024-rag-llm) |

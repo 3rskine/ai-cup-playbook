@@ -36,7 +36,12 @@ Results as each repo's README states them. The last column links to our notes on
 
 | Year | Competition | Result | Repo | Our notes |
 |---|---|---|---|---|
+| 2026 | Go player identification (T1) | 1st | [bkttt0429/AI_CUP_2026-2](https://github.com/bkttt0429/AI_CUP_2026-2) | [Comparison](solutions/aicup2026-go-t1-comparison.md) |
+| 2026 | Go player identification (T1) | 2nd | [fivefive55/aicup2026-go1](https://github.com/fivefive55/aicup2026-go1) | [Comparison](solutions/aicup2026-go-t1-comparison.md) |
 | 2026 | Go player identification / rank prediction | 4th / 6th | [AuricTW/aicup2026-go](https://github.com/AuricTW/aicup2026-go) | [Notes](solutions/README.md#aicup2026-go) |
+| 2026 | Go player identification (T1) | 6th | [ShawnChiu/ai-cup-gowho](https://github.com/ShawnChiu/ai-cup-gowho) | [Comparison](solutions/aicup2026-go-t1-comparison.md) |
+| 2026 | Go player identification (T1) | 21st | [goog-msft-fb-nflx-nvda-aapl/aicup2026-go-task1](https://github.com/goog-msft-fb-nflx-nvda-aapl/aicup2026-go-task1) | [Comparison](solutions/aicup2026-go-t1-comparison.md) |
+| 2026 | Go player identification (T1) | 33rd (ours) | [3rskine/AICUP-2026-Go](https://github.com/3rskine/AICUP-2026-Go) | [Comparison](solutions/aicup2026-go-t1-comparison.md) |
 | 2025 | Aortic valve detection | 3rd, student division | [lucas6028/AI_CUP_2025_Aortic_Valve_Detection](https://github.com/lucas6028/AI_CUP_2025_Aortic_Valve_Detection) | [Notes](solutions/README.md#ai_cup_2025_aortic_valve_detection) |
 | 2025 | Aortic valve detection | 9th / 536 after report review | [archie0732/AICUP-2025-Aortic-Valve-Detection](https://github.com/archie0732/AICUP-2025-Aortic-Valve-Detection) | [Notes](solutions/README.md#aicup-2025-aortic-valve-detection) |
 | 2024 | E.SUN RAG with LLMs | Top 8% | [JustinHsu1019/AICUP2024-RAG-LLM](https://github.com/JustinHsu1019/AICUP2024-RAG-LLM) | [Notes](solutions/README.md#aicup2024-rag-llm) |
